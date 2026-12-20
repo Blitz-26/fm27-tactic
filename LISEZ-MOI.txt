@@ -1,0 +1,19 @@
+FM27 — Tableau tactique iPhone (PWA)
+
+CONTENU
+- index.html : application
+- manifest.webmanifest : métadonnées d'installation
+- sw.js : cache hors ligne
+- icons/ : icônes de l'application
+
+INSTALLATION SUR IPHONE
+1. Héberger tous les fichiers sur une adresse HTTPS (par exemple GitHub Pages).
+2. Ouvrir cette adresse dans Safari sur l'iPhone.
+3. Toucher le bouton Partager.
+4. Choisir « Sur l'écran d'accueil » puis valider.
+5. Ouvrir FM27 depuis la nouvelle icône.
+
+IMPORTANT
+- L'installation PWA nécessite une adresse HTTPS (ou localhost pour les tests).
+- Les données sont stockées localement dans le navigateur/appareil. Elles ne se synchronisent pas automatiquement entre iPhone et PC.
+- Utiliser régulièrement « Exporter l'effectif » dans l'application pour conserver une sauvegarde JSON.

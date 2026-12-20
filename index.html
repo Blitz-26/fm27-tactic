@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM27 — Tableau d'effectif</title>
+<style>
+:root{--bg:#0b1118;--panel:#141e29;--panel2:#1b2936;--line:#2c3c4b;--text:#edf3f7;--muted:#9aabba;--accent:#77d6a1;--green:#32c879;--red:#f06464;--blue:#54a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#21384a 0,#0b1118 55%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+.app{max-width:1450px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(145deg,#8ce4b0,#2b8d64);display:grid;place-items:center;color:#082116;font-weight:900;font-size:20px;box-shadow:0 6px 24px #32c87930}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--accent);font-weight:800}.brand h1{font-size:21px;margin:2px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn,select,input{font:inherit}.btn{border:1px solid var(--line);background:#1b2936;color:var(--text);padding:10px 13px;border-radius:9px;cursor:pointer;font-weight:650}.btn:hover{border-color:var(--accent);background:#223747}.btn.primary{background:var(--accent);border-color:var(--accent);color:#082116}.btn.danger{border-color:#713b43;color:#ff9b9b}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.75fr);gap:16px}.panel{background:linear-gradient(160deg,#17232f,#111a24);border:1px solid var(--line);border-radius:15px;box-shadow:0 15px 40px #0003;overflow:hidden}.panelhead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panelhead h2{font-size:14px;margin:0;letter-spacing:.3px}.panelhead small{color:var(--muted)}.controls{display:flex;align-items:center;gap:8px}.select{background:#0d1720;border:1px solid var(--line);color:var(--text);padding:9px 10px;border-radius:8px;min-width:145px}.pitchwrap{padding:14px;background:#0e1921}.pitch{position:relative;width:100%;aspect-ratio:1.55;border:2px solid #d5f1d0;border-radius:5px;overflow:hidden;background:repeating-linear-gradient(90deg,#26754e 0%,#26754e 12.5%,#2b8055 12.5%,#2b8055 25%);box-shadow:inset 0 0 45px #092b1b66}.pitch:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#092c1a18,#092c1a18)}.half{position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #d5f1d0}.center-circle{position:absolute;width:18%;aspect-ratio:1;border:2px solid #d5f1d0;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}.center-dot{position:absolute;width:6px;height:6px;border-radius:50%;background:#d5f1d0;left:50%;top:50%;transform:translate(-50%,-50%)}.boxarea{position:absolute;top:24%;height:52%;width:14%;border:2px solid #d5f1d0}.boxarea.left{left:-2px;border-left:0}.boxarea.right{right:-2px;border-right:0}.six{position:absolute;top:39%;height:22%;width:5%;border:2px solid #d5f1d0}.six.left{left:-2px;border-left:0}.six.right{right:-2px;border-right:0}.goal{position:absolute;top:42%;height:16%;width:2%;border:2px solid #d5f1d0}.goal.left{left:-2px;border-left:0}.goal.right{right:-2px;border-right:0}.spot{position:absolute;width:12px;height:12px;background:#d5f1d0;border-radius:50%;top:50%;transform:translateY(-50%)}.spot.left{left:10%}.spot.right{right:10%}.player{position:absolute;transform:translate(-50%,-50%);width:74px;min-height:52px;border:1px solid #ffffff99;border-radius:10px;background:#0c1722eF;box-shadow:0 4px 12px #0007;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 3px;cursor:pointer;color:#fff;z-index:2;transition:transform .12s,border-color .12s}.player:hover{transform:translate(-50%,-50%) scale(1.08);border-color:white;z-index:4}.magnet{width:17px;height:17px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #0006}.player .pos{font-size:9px;font-weight:900;letter-spacing:.5px;color:#c5d6e0}.player .pname{font-size:10px;font-weight:750;max-width:70px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player.empty{background:#0b1720aa;border:1px dashed #d8f4e4aa}.player.empty .magnet{background:transparent;border:2px dashed #e6f4eb}.player.empty .pname{color:#d3e8dc}.legend{display:flex;gap:16px;flex-wrap:wrap;padding:13px 17px;color:var(--muted);font-size:11px}.key{display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:50%}.side{display:flex;flex-direction:column;gap:16px}.summary{padding:16px}.summarygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#0d1720;border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}.stat strong{font-size:22px;display:block}.stat span{font-size:10px;color:var(--muted)}.roster{padding:0 15px 15px}.rosterline{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid #ffffff0d;font-size:12px}.rosterline:last-child{border:0}.pill{font-size:10px;padding:4px 7px;border-radius:20px;background:#22313e;color:#c8d6df}.emptytext{color:var(--muted);font-size:12px;line-height:1.5;padding:14px 0}.hint{font-size:11px;color:var(--muted);line-height:1.5;padding:0 16px 15px}.modalback{position:fixed;inset:0;background:#03070bc9;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modalback.show{display:flex}.modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:#17232f;border:1px solid #405363;border-radius:16px;box-shadow:0 25px 90px #000b}.modalhead{display:flex;justify-content:space-between;align-items:center;padding:17px 19px;border-bottom:1px solid var(--line)}.modalhead h3{margin:0;font-size:16px}.x{background:none;border:0;color:#aab8c4;font-size:24px;cursor:pointer}.modalbody{padding:18px}.playerslist{display:flex;flex-direction:column;gap:8px;margin-bottom:17px}.playerrow{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0e1821;border:1px solid var(--line);border-radius:10px;padding:10px}.playerinfo{min-width:0}.playerinfo strong{font-size:12px;display:block}.playerinfo small{font-size:10px;color:var(--muted)}.playerrow .right{display:flex;align-items:center;gap:7px}.statusdot{width:10px;height:10px;border-radius:50%;flex:none}.mini{padding:6px 8px;font-size:10px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:10px;color:#b8c6d0;font-weight:700}.field input,.field select{width:100%;background:#0b151e;border:1px solid #344655;border-radius:8px;color:#fff;padding:10px;font-size:13px}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.sectiontitle{font-size:11px;color:var(--accent);font-weight:800;letter-spacing:1px;margin:5px 0 12px}.comparecheck{display:flex;align-items:center;gap:4px;color:#b8c6d0;font-size:10px}.comparecheck input{accent-color:var(--accent)}.alertrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #ffffff0d;font-size:11px}.alertrow:last-child{border:0}.alertwarn{color:#ffb36b}.alertbad{color:#ff8b8b}.comparebox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 16px}.comparecard{background:#0d1720;border:1px solid var(--line);border-radius:9px;padding:10px}.comparecard strong{display:block;font-size:12px;margin-bottom:7px}.comparecard div{font-size:10px;color:#b6c4ce;padding:3px 0}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#d9f9e7;color:#092719;padding:10px 15px;border-radius:9px;font-size:12px;font-weight:700;display:none;z-index:30}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.pitch{aspect-ratio:1.15}.player{width:61px;min-height:47px}.player .pname{font-size:9px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}}
+@media(max-width:480px){.app{padding:11px}.pitch{aspect-ratio:.95}.player{width:51px;min-height:43px;padding:3px}.player .magnet{width:14px;height:14px}.player .pname{max-width:48px;font-size:8px}.player .pos{font-size:8px}.panelhead{align-items:flex-start;flex-direction:column}.controls{width:100%}.select{flex:1}.formgrid{grid-template-columns:1fr 1fr}}
+</style>
+
+<meta name="theme-color" content="#0b1118">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FM27 Effectif">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js?v=3").catch(err => console.warn("Service worker:", err));
+  });
+}
+</script>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">FM</div><div><div class="eyebrow">STAFF & SQUAD MANAGEMENT</div><h1>Tableau tactique · FM27</h1></div></div>
+ <div class="actions"><button class="btn" id="exportBtn">Exporter l'effectif</button><button class="btn" id="importBtn">Importer</button><button class="btn primary" id="resetBtn">Nouvelle sauvegarde</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+</header>
+<div class="layout">
+ <section class="panel">
+  <div class="panelhead"><div><h2>COMPOSITION</h2><small id="formationDesc">Clique sur un aimant pour gérer le poste</small></div><div class="controls"><label for="formation" style="font-size:11px;color:#9aabba">TACTIQUE</label><select class="select" id="formation"><option value="4-2-3-1">4-2-3-1</option><option value="4-3-3">4-3-3</option><option value="4-4-2">4-4-2</option><option value="5-3-2">5-3-2</option><option value="4-2-2-2">4-2-2-2</option><option value="3-5-2">3-5-2</option><option value="3-4-2-1">3-4-2-1</option><option value="4-1-4-1">4-1-4-1</option><option value="4-4-1-1">4-4-1-1</option><option value="4-3-1-2">4-3-1-2</option><option value="4-2-1-3">4-2-1-3</option><option value="5-2-1-2">5-2-1-2</option></select></div></div>
+  <div class="pitchwrap"><div class="pitch" id="pitch">
+   <div class="half"></div><div class="center-circle"></div><div class="center-dot"></div><div class="boxarea left"></div><div class="boxarea right"></div><div class="six left"></div><div class="six right"></div><div class="goal left"></div><div class="goal right"></div><div class="spot left"></div><div class="spot right"></div>
+  </div></div>
+  <div class="legend"><span class="key"><i class="dot" style="background:var(--green)"></i>Titulaire</span><span class="key"><i class="dot" style="background:var(--red)"></i>Remplaçant</span><span class="key"><i class="dot" style="background:var(--blue)"></i>Jeune pour l'avenir</span><span class="key">＋ Cliquer sur un poste pour ajouter / gérer</span></div>
+ </section>
+ <aside class="side">
+  <section class="panel"><div class="panelhead"><h2>VUE D'ENSEMBLE</h2><small>Effectif enregistré</small></div><div class="summary"><div class="summarygrid"><div class="stat"><strong id="total">0</strong><span>JOUEURS</span></div><div class="stat"><strong id="starters">0</strong><span>TITULAIRES</span></div><div class="stat"><strong id="prospects">0</strong><span>JEUNES</span></div></div></div></section>
+  <section class="panel"><div class="panelhead"><h2>JOUEURS PAR POSTE</h2><small>Sur la tactique active</small></div><div class="roster" id="roster"></div><div class="hint">Les joueurs sont rattachés à un poste de la composition sélectionnée. Tu peux enregistrer plusieurs joueurs sur un même poste.</div></section>
+  <section class="panel"><div class="panelhead"><h2>BESOINS DE RECRUTEMENT</h2><small id="needsCount">—</small></div><div class="roster" id="needsList"></div><div class="hint">Alerte si un emplacement de la composition compte moins de deux joueurs, en tenant compte des postes secondaires.</div></section>
+  <section class="panel"><div class="panelhead"><h2>ALERTES CONTRATS</h2><small>Échéances à surveiller</small></div><div class="roster" id="contractAlerts"></div></section>
+  <section class="panel"><div class="panelhead"><h2>ASTUCE</h2></div><div class="hint" style="padding-top:13px">Un joueur peut couvrir plusieurs postes. Les postes secondaires sont pris en compte dans les alertes d'effectif et les besoins de recrutement. Pense à exporter régulièrement ta sauvegarde JSON.</div></section>
+ </aside>
+</div>
+</div>
+<div class="modalback" id="modalback"><div class="modal">
+ <div class="modalhead"><div><div class="eyebrow" id="modalEyebrow">GESTION DU POSTE</div><h3 id="modalTitle">Gardien (GB)</h3></div><button class="x" id="closeModal" aria-label="Fermer">×</button></div>
+ <div class="modalbody"><div class="sectiontitle">JOUEURS À CE POSTE</div><div class="playerslist" id="playersList"></div><div id="compareArea"></div><div class="sectiontitle" id="formTitle">AJOUTER UN JOUEUR</div>
+ <form id="playerForm"><div class="formgrid">
+  <div class="field"><label for="first">PRÉNOM</label><input id="first" required maxlength="35" placeholder="Antoine"></div>
+  <div class="field"><label for="last">NOM</label><input id="last" required maxlength="35" placeholder="Dupont"></div>
+  <div class="field"><label for="age">ÂGE</label><input id="age" type="number" min="15" max="60" placeholder="24"></div>
+  <div class="field"><label for="contract">FIN DE CONTRAT</label><input id="contract" type="date"></div>
+  <div class="field"><label for="status">STATUT DANS L'EFFECTIF</label><select id="status"><option value="starter">Titulaire</option><option value="backup">Remplaçant</option><option value="youth">Jeune pour l'avenir</option></select></div>
+  <div class="field full"><label for="secondary">POSTES SECONDAIRES (facultatif)</label><select id="secondary" multiple size="4" style="min-height:88px"></select><small style="color:#9aabba">Maintiens Ctrl (Windows) ou Cmd (Mac) pour sélectionner plusieurs postes.</small></div>
+ </div><div class="formactions"><button type="button" class="btn" id="cancelEdit" style="display:none">Annuler</button><button class="btn primary" id="savePlayer" type="submit">Ajouter le joueur</button></div></form>
+ </div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const formations = {
+ "4-2-3-1":[["GB",50,91],["DG",12,72],["DC",36,78],["DC",64,78],["DD",88,72],["MDC",39,60],["MDC",61,60],["AG",15,35],["MOC",50,42],["AD",85,35],["BU",50,13]],
+ "4-3-3":[["GB",50,91],["DG",12,72],["DC",36,78],["DC",64,78],["DD",88,72],["MC",30,58],["MDC",50,66],["MC",70,58],["AG",15,27],["BU",50,13],["AD",85,27]],
+ "4-4-2":[["GB",50,91],["DG",12,72],["DC",36,78],["DC",64,78],["DD",88,72],["MG",13,49],["MC",38,60],["MC",62,60],["MD",87,49],["BU",39,20],["BU",61,20]],
+ "5-3-2":[["GB",50,91],["DC",22,76],["DC",50,81],["DC",78,76],["Piston G",8,48],["Piston D",92,48],["MC",30,56],["MDC",50,64],["MC",70,56],["BU",38,20],["BU",62,20]],
+ "4-2-2-2":[["GB",50,91],["DG",12,72],["DC",36,78],["DC",64,78],["DD",88,72],["MDC",39,61],["MDC",61,61],["MOG",34,39],["MOD",66,39],["BU",39,17],["BU",61,17]],
+ "3-5-2":[["GB",50,91],["DC",22,77],["DC",50,81],["DC",78,77],["Piston G",8,48],["MC",31,57],["MDC",50,65],["MC",69,57],["Piston D",92,48],["BU",39,19],["BU",61,19]],
+ "3-4-2-1":[["GB",50,91],["DC",22,77],["DC",50,81],["DC",78,77],["Piston G",8,50],["MC",38,61],["MC",62,61],["Piston D",92,50],["MOG",35,37],["MOD",65,37],["BU",50,14]],
+ "4-1-4-1":[["GB",50,91],["DG",12,72],["DC",36,78],["DC",64,78],["DD",88,72],["MDC",50,66],["MG",13,43],["MC",37,53],["MC",63,53],["MD",87,43],["BU",50,14]],
+ "4-4-1-1":[["GB",50,91],["DG",12,72],["DC",36,78],["DC",64,78],["DD",88,72],["MG",13,49],["MC",38,60],["MC",62,60],["MD",87,49],["MOC",50,35],["BU",50,13]],
+ "4-3-1-2":[["GB",50,91],["DG",12,72],["DC",36,78],["DC",64,78],["DD",88,72],["MC",28,59],["MDC",50,65],["MC",72,59],["MOC",50,39],["BU",38,16],["BU",62,16]],
+ "4-2-1-3":[["GB",50,91],["DG",12,72],["DC",36,78],["DC",64,78],["DD",88,72],["MDC",39,61],["MDC",61,61],["MOC",50,42],["AG",15,22],["BU",50,13],["AD",85,22]],
+ "5-2-1-2":[["GB",50,91],["DC",22,77],["DC",50,81],["DC",78,77],["Piston G",8,48],["Piston D",92,48],["MC",38,60],["MC",62,60],["MOC",50,38],["BU",38,16],["BU",62,16]]
+};
+const names={starter:"Titulaire",backup:"Remplaçant",youth:"Jeune pour l'avenir"};
+const colors={starter:"var(--green)",backup:"var(--red)",youth:"var(--blue)"};
+let currentFormation="4-2-3-1", currentSlot=0, editingId=null, data={}, compareIds=[];
+const $=id=>document.getElementById(id);
+function slotKey(i){return currentFormation+"_"+i}
+function allPlayers(){const seen=new Map();Object.values(data).forEach(arr=>{if(Array.isArray(arr))arr.forEach(p=>{if(p&&p.id&&!seen.has(p.id))seen.set(p.id,p)})});return [...seen.values()]}
+function primaryKey(p){return p.primarySlot||Object.keys(data).find(k=>(data[k]||[]).some(x=>x.id===p.id))}
+function getPlayers(i){const key=slotKey(i);return allPlayers().filter(p=>primaryKey(p)===key||(p.secondarySlots||[]).includes(key))}
+function updatePlayer(updated){const key=primaryKey(updated);if(!key)return;data[key]=(data[key]||[]).map(p=>p.id===updated.id?updated:p)}
+function save(){localStorage.setItem("fm27_squad_tablet_v1",JSON.stringify(data));render()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateLabel(d){return d?new Date(d+"T12:00:00").toLocaleDateString("fr-FR"):"Non renseignée"}
+function render(){
+ const pitch=$("pitch");pitch.querySelectorAll(".player").forEach(e=>e.remove());
+ formations[currentFormation].forEach((s,i)=>{const [pos,x,y]=s,ps=getPlayers(i),p=ps.find(v=>v.status==="starter")||ps[0];const b=document.createElement("button");b.className="player"+(p?"":" empty");b.style.left=x+"%";b.style.top=y+"%";b.title=pos+" — "+ps.length+" joueur(s)";b.innerHTML=`<span class="magnet" style="${p?"background:"+colors[p.status]:""}"></span><span class="pos">${pos}</span><span class="pname">${p?esc(p.first+" "+p.last):"＋ Ajouter"}</span>`;b.addEventListener("click",()=>openSlot(i));pitch.appendChild(b)});
+ const all=allPlayers();$("total").textContent=all.length;$("starters").textContent=all.filter(p=>p.status==="starter").length;$("prospects").textContent=all.filter(p=>p.status==="youth").length;
+ $("roster").innerHTML=formations[currentFormation].map((s,i)=>{const ps=getPlayers(i);const first=ps.find(p=>p.status==="starter")||ps[0];return `<div class="rosterline"><span>${s[0]}</span><span class="pill">${ps.length?ps.length+" joueur(s) · "+esc(first.last):"À compléter"}</span></div>`}).join("");
+ renderNeeds();renderContracts();
+}
+function renderNeeds(){
+ const needs=formations[currentFormation].map((s,i)=>({pos:s[0],count:getPlayers(i).length,index:i})).filter(x=>x.count<2);
+ $("needsCount").textContent=needs.length+" alerte(s)";
+ $("needsList").innerHTML=needs.length?needs.map(n=>`<div class="alertrow"><span><strong>${esc(n.pos)}</strong> · ${n.count}/2 joueur(s)</span><span class="alertbad">Manque ${2-n.count}</span></div>`).join(""):'<div class="emptytext">Effectif suffisant : au moins deux joueurs sur chaque emplacement de la tactique.</div>';
+}
+function renderContracts(){
+ const now=new Date();const limit6=new Date(now);limit6.setMonth(limit6.getMonth()+6);const limit12=new Date(now);limit12.setMonth(limit12.getMonth()+12);
+ const alerts=allPlayers().filter(p=>p.contract).map(p=>({...p,dt:new Date(p.contract+"T12:00:00")})).filter(p=>p.dt<=limit12).sort((a,b)=>a.dt-b.dt);
+ $("contractAlerts").innerHTML=alerts.length?alerts.map(p=>{const expired=p.dt<now,soon=p.dt<=limit6;return `<div class="alertrow"><span><strong>${esc(p.first)} ${esc(p.last)}</strong><br><span style="color:#9aabba">${dateLabel(p.contract)}</span></span><span class="${expired?"alertbad":soon?"alertwarn":""}">${expired?"Expiré":soon?"≤ 6 mois":"≤ 12 mois"}</span></div>`}).join(""):"<div class=\"emptytext\">Aucun contrat n'arrive à échéance dans les 12 prochains mois.</div>";
+}
+function openSlot(i){currentSlot=i;editingId=null;const [pos]=formations[currentFormation][i];$("modalTitle").textContent="Poste : "+pos;$("modalEyebrow").textContent=currentFormation+" · GESTION DU POSTE";$("modalback").classList.add("show");populateSecondary();resetForm();renderPlayers()}
+function populateSecondary(selected=[],excludeKey=slotKey(currentSlot)){const sel=$("secondary");sel.innerHTML="";formations[currentFormation].forEach((s,i)=>{const key=slotKey(i);if(key===excludeKey)return;const opt=document.createElement("option");opt.value=key;opt.textContent=s[0]+" · emplacement "+(i+1);opt.selected=selected.includes(key);sel.appendChild(opt)})}
+function renderPlayers(){
+ const ps=getPlayers(currentSlot);$("playersList").innerHTML=ps.length?ps.map(p=>`<div class="playerrow"><div class="playerinfo"><strong>${esc(p.first)} ${esc(p.last)}</strong><small>${p.age?esc(p.age)+" ans · ":""}${p.contract?"Contrat jusqu'au "+dateLabel(p.contract):"Fin de contrat non renseignée"} · ${names[p.status]}</small></div><div class="right"><i class="statusdot" style="background:${colors[p.status]}"></i><label class="comparecheck"><input type="checkbox" ${compareIds.includes(p.id)?"checked":""} onchange="toggleCompare('${p.id}',this.checked)">Comparer</label><button class="btn mini" onclick="editPlayer('${p.id}')">Modifier</button><button class="btn mini danger" onclick="deletePlayer('${p.id}')">Suppr.</button></div></div>`).join(""):'<div class="emptytext">Aucun joueur enregistré à ce poste. Ajoute le premier ci-dessous.</div>';
+ renderCompare();
+}
+function renderCompare(){
+ const chosen=compareIds.map(id=>allPlayers().find(p=>p.id===id)).filter(Boolean);
+ if(chosen.length!==2){$("compareArea").innerHTML=chosen.length?`<div class="emptytext">Sélectionne encore ${2-chosen.length} joueur(s) pour afficher la comparaison.</div>`:"";return}
+ const [a,b]=chosen;const rows=[["Poste principal",a.primarySlot?.replace(currentFormation+"_","")??"—",b.primarySlot?.replace(currentFormation+"_","")??"—"],["Âge",a.age||"—",b.age||"—"],["Fin de contrat",dateLabel(a.contract),dateLabel(b.contract)],["Statut",names[a.status],names[b.status]],["Postes secondaires",(a.secondarySlots||[]).length,(b.secondarySlots||[]).length]];
+ $("compareArea").innerHTML=`<div class="sectiontitle">COMPARAISON</div><div class="comparebox">${[a,b].map(p=>`<div class="comparecard"><strong>${esc(p.first)} ${esc(p.last)}</strong>${rows.slice(0,4).map(r=>`<div>${r[0]} : <b>${esc(r[p===a?1:2])}</b></div>`).join("")}</div>`).join("")}</div><button class="btn mini" onclick="compareIds=[];renderPlayers()">Effacer la comparaison</button>`;
+}
+function toggleCompare(id,on){if(on){if(compareIds.length>=2)compareIds.shift();compareIds.push(id)}else compareIds=compareIds.filter(x=>x!==id);renderCompare();$("playersList").querySelectorAll('input[type="checkbox"]').forEach(cb=>{const match=cb.getAttribute("onchange").match(/'([^']+)'/);if(match)cb.checked=compareIds.includes(match[1])})}
+function resetForm(){$("playerForm").reset();editingId=null;$("formTitle").textContent="AJOUTER UN JOUEUR";$("savePlayer").textContent="Ajouter le joueur";$("cancelEdit").style.display="none";populateSecondary()}
+function editPlayer(id){const p=allPlayers().find(v=>v.id===id);if(!p)return;editingId=id;$("first").value=p.first;$("last").value=p.last;$("age").value=p.age||"";$("contract").value=p.contract||"";$("status").value=p.status;populateSecondary(p.secondarySlots||[],primaryKey(p));$("formTitle").textContent="MODIFIER LE JOUEUR";$("savePlayer").textContent="Enregistrer";$("cancelEdit").style.display="inline-block";$("first").focus()}
+function deletePlayer(id){if(!confirm("Supprimer définitivement ce joueur de l'effectif ?"))return;Object.keys(data).forEach(k=>{data[k]=(data[k]||[]).filter(p=>p.id!==id);if(!data[k].length)delete data[k]});compareIds=compareIds.filter(x=>x!==id);save();renderPlayers();toast("Joueur supprimé")}
+$("playerForm").addEventListener("submit",e=>{e.preventDefault();const p={id:editingId||("p"+Date.now()+Math.random().toString(16).slice(2)),first:$("first").value.trim(),last:$("last").value.trim(),age:$("age").value,contract:$("contract").value,status:$("status").value,primarySlot:editingId?primaryKey(allPlayers().find(v=>v.id===editingId)):slotKey(currentSlot),secondarySlots:[...$("secondary").selectedOptions].map(o=>o.value)};if(!p.first||!p.last)return;if(editingId){updatePlayer(p)}else{data[p.primarySlot]=data[p.primarySlot]||[];data[p.primarySlot].push(p)}save();renderPlayers();resetForm();toast(editingId?"Joueur modifié":"Joueur ajouté")});
+$("cancelEdit").onclick=resetForm;$("closeModal").onclick=()=>$("modalback").classList.remove("show");$("modalback").addEventListener("click",e=>{if(e.target===$("modalback"))$("modalback").classList.remove("show")});
+$("formation").value=currentFormation;$("formation").addEventListener("change",e=>{currentFormation=e.target.value;render()});
+$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({app:"FM27 Squad Tablet",version:2,data},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="effectif-fm27.json";a.click();URL.revokeObjectURL(a.href);toast("Export téléchargé")};
+$("importBtn").onclick=()=>$("importFile").click();$("importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.data||typeof obj.data!=="object")throw Error();data=obj.data;Object.entries(data).forEach(([k,arr])=>(arr||[]).forEach(p=>{if(!p.primarySlot)p.primarySlot=k;if(!p.secondarySlots)p.secondarySlots=[]}));save();toast("Effectif importé")}catch{alert("Fichier invalide ou incompatible.")}e.target.value=""});
+$("resetBtn").onclick=()=>{if(confirm("Créer une nouvelle sauvegarde ? Cela effacera les joueurs enregistrés dans ce navigateur. Pense à exporter ton effectif avant.")){data={};compareIds=[];save();toast("Nouvelle sauvegarde créée")}};
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200)}
+try{data=JSON.parse(localStorage.getItem("fm27_squad_tablet_v1")||"{}")}catch{data={}}
+Object.entries(data).forEach(([k,arr])=>(arr||[]).forEach(p=>{if(!p.primarySlot)p.primarySlot=k;if(!p.secondarySlots)p.secondarySlots=[]}));
+render();
+</script>
+</body></html>
